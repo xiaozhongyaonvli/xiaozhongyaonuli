@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日努力日志</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <h1>每日努力日志</h1>
+          <p id="summaryText">记录每天的计划、行动和完成。</p>
+        </div>
+        <div class="backup-actions">
+          <button id="exportButton" type="button">导出备份</button>
+          <label class="import-button" for="importInput">导入备份</label>
+          <input id="importInput" type="file" accept="application/json,.json" />
+        </div>
+      </header>
+
+      <section class="layout">
+        <section class="calendar-panel" aria-label="日历">
+          <div class="calendar-toolbar">
+            <button id="prevMonthButton" type="button" aria-label="上个月">&lt;</button>
+            <div class="month-title">
+              <select id="yearSelect" aria-label="选择年份"></select>
+              <select id="monthSelect" aria-label="选择月份"></select>
+            </div>
+            <button id="nextMonthButton" type="button" aria-label="下个月">&gt;</button>
+          </div>
+
+          <div class="weekdays" aria-hidden="true">
+            <span>周一</span>
+            <span>周二</span>
+            <span>周三</span>
+            <span>周四</span>
+            <span>周五</span>
+            <span>周六</span>
+            <span>周日</span>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </section>
+
+        <section class="entry-panel" aria-label="当天记录">
+          <div class="entry-heading">
+            <div>
+              <p class="eyebrow">当前日期</p>
+              <h2 id="selectedDateTitle"></h2>
+            </div>
+            <span id="saveStatus" class="save-status">已保存</span>
+          </div>
+
+          <label class="field-label" for="noteInput">今日日志</label>
+          <textarea id="noteInput" rows="8" placeholder="写下今天的努力、复盘或想法。"></textarea>
+
+          <div class="todo-heading">
+            <label class="field-label" for="todoInput">Todo 计划</label>
+            <span id="todoCount" class="todo-count"></span>
+          </div>
+
+          <form id="todoForm" class="todo-form">
+            <textarea id="todoInput" rows="2" placeholder="输入一个计划，例如：读书 30 分钟"></textarea>
+            <button type="submit">添加</button>
+          </form>
+
+          <ul id="todoList" class="todo-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

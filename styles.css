@@ -1,0 +1,414 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f3ed;
+  --panel: #ffffff;
+  --panel-soft: #fbfaf7;
+  --text: #252525;
+  --muted: #6c6a66;
+  --line: #ded8cf;
+  --primary: #27645b;
+  --primary-dark: #1d4c45;
+  --accent: #c15f3d;
+  --today: #edf7f4;
+  --selected: #27645b;
+  --shadow: 0 18px 45px rgba(58, 46, 31, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+.import-button,
+select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+button,
+.import-button {
+  min-height: 38px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+button:hover,
+.import-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.app {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+#summaryText {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.backup-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#exportButton {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+#exportButton:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+.import-button {
+  display: inline-flex;
+  align-items: center;
+}
+
+#importInput {
+  display: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.calendar-panel,
+.entry-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.calendar-panel {
+  padding: 18px;
+}
+
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.calendar-toolbar button {
+  width: 42px;
+  padding: 0;
+  font-size: 20px;
+}
+
+.month-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+select {
+  height: 38px;
+  padding: 0 10px;
+}
+
+.weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weekdays {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.day-cell {
+  position: relative;
+  min-height: 92px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  color: var(--text);
+  text-align: left;
+}
+
+.day-cell.empty {
+  border-color: transparent;
+  background: transparent;
+  cursor: default;
+}
+
+.day-cell:not(.empty):hover {
+  border-color: var(--primary);
+}
+
+.day-cell.today {
+  background: var(--today);
+  border-color: #9bc8be;
+}
+
+.day-cell.selected {
+  background: var(--selected);
+  border-color: var(--selected);
+  color: #fff;
+}
+
+.day-number {
+  font-weight: 700;
+}
+
+.record-dot {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.selected .record-dot {
+  background: #fff;
+}
+
+.entry-panel {
+  padding: 20px;
+}
+
+.entry-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+h2 {
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.save-status {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+textarea,
+.todo-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+
+textarea {
+  min-height: 180px;
+  padding: 12px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+textarea:focus,
+.todo-form textarea:focus {
+  border-color: var(--primary);
+}
+
+.todo-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.todo-count {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.todo-form textarea {
+  min-height: 64px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.todo-form button {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.todo-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.todo-text {
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.todo-item.done .todo-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.delete-todo {
+  min-height: 32px;
+  padding: 0 10px;
+  color: #8a2f20;
+}
+
+.empty-todos {
+  color: var(--muted);
+  padding: 14px 0;
+}
+
+@media (max-width: 860px) {
+  .app-header,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    display: grid;
+  }
+
+  .day-cell {
+    min-height: 72px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    width: min(100% - 20px, 1180px);
+    padding: 18px 0;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .calendar-panel,
+  .entry-panel {
+    padding: 14px;
+  }
+
+  .weekdays,
+  .calendar-grid {
+    gap: 5px;
+  }
+
+  .weekdays {
+    font-size: 12px;
+  }
+
+  .day-cell {
+    min-height: 56px;
+    font-size: 14px;
+  }
+
+  .month-title {
+    gap: 6px;
+  }
+
+  select {
+    max-width: 112px;
+  }
+}

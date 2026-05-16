@@ -1,0 +1,15 @@
+# 个人备份数据，不上传
+备份/
+daily-effort-backup-*.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+
+# Claude Code 本地配置
+.claude/
