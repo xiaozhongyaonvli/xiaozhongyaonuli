@@ -41,6 +41,46 @@
             <span>周日</span>
           </div>
           <div id="calendarGrid" class="calendar-grid"></div>
+
+          <form id="recurringTodoForm" class="recurring-form">
+            <div class="recurring-heading">
+              <div>
+                <p class="eyebrow">每周重复</p>
+                <h2>批量添加 Todo</h2>
+              </div>
+              <span id="recurringStatus" class="recurring-status"></span>
+            </div>
+
+            <label class="field-label" for="recurringTodoInput">重复任务</label>
+            <textarea id="recurringTodoInput" rows="2" placeholder="例如：背单词 30 分钟"></textarea>
+
+            <fieldset class="weekday-picker">
+              <legend>选择星期</legend>
+              <label><input type="checkbox" name="recurringWeekday" value="1" />周一</label>
+              <label><input type="checkbox" name="recurringWeekday" value="2" />周二</label>
+              <label><input type="checkbox" name="recurringWeekday" value="3" />周三</label>
+              <label><input type="checkbox" name="recurringWeekday" value="4" />周四</label>
+              <label><input type="checkbox" name="recurringWeekday" value="5" />周五</label>
+              <label><input type="checkbox" name="recurringWeekday" value="6" />周六</label>
+              <label><input type="checkbox" name="recurringWeekday" value="0" />周日</label>
+            </fieldset>
+
+            <div class="range-row">
+              <label>
+                <span>从今天起</span>
+                <input id="recurringRangeAmount" type="number" min="1" max="3650" value="30" />
+              </label>
+              <label>
+                <span>范围</span>
+                <select id="recurringRangeUnit">
+                  <option value="days">天</option>
+                  <option value="months">个月</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="submit">生成重复任务</button>
+          </form>
         </section>
 
         <section class="entry-panel" aria-label="当天记录">

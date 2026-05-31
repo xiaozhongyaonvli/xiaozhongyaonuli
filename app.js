@@ -14,6 +14,11 @@ const todoList = document.getElementById("todoList");
 const todoCount = document.getElementById("todoCount");
 const exportButton = document.getElementById("exportButton");
 const importInput = document.getElementById("importInput");
+const recurringTodoForm = document.getElementById("recurringTodoForm");
+const recurringTodoInput = document.getElementById("recurringTodoInput");
+const recurringRangeAmount = document.getElementById("recurringRangeAmount");
+const recurringRangeUnit = document.getElementById("recurringRangeUnit");
+const recurringStatus = document.getElementById("recurringStatus");
 
 const today = new Date();
 let visibleYear = today.getFullYear();
@@ -72,11 +77,7 @@ function bindEvents() {
     if (!text) return;
 
     const entry = getOrCreateEntry(selectedDate);
-    entry.todos.push({
-      id: `todo-${Date.now()}-${Math.random().toString(16).slice(2)}`,
-      text,
-      done: false,
-    });
+    entry.todos.push(createTodo(text));
     todoInput.value = "";
     saveCurrentEntry(entry);
     renderEntry();
@@ -88,6 +89,11 @@ function bindEvents() {
       event.preventDefault();
       todoForm.requestSubmit();
     }
+  });
+
+  recurringTodoForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    createRecurringTodos();
   });
 
   exportButton.addEventListener("click", exportBackup);
@@ -231,16 +237,106 @@ function createEmptyEntry() {
 }
 
 function saveCurrentEntry(entry) {
+  saveEntryForDate(selectedDate, entry);
+}
+
+function saveEntryForDate(date, entry) {
   entry.updatedAt = new Date().toISOString();
 
   if (!hasContent(entry)) {
-    delete entries[selectedDate];
+    delete entries[date];
   } else {
-    entries[selectedDate] = entry;
+    entries[date] = entry;
   }
 
   saveEntries();
   showSavedSoon();
+}
+
+function createRecurringTodos() {
+  const text = recurringTodoInput.value.trim();
+  const weekdays = getSelectedRecurringWeekdays();
+  const amount = Number(recurringRangeAmount.value);
+  const unit = recurringRangeUnit.value;
+
+  if (!text) {
+    setRecurringStatus("请先输入任务内容。");
+    recurringTodoInput.focus();
+    return;
+  }
+
+  if (!weekdays.length) {
+    setRecurringStatus("请选择至少一个星期。");
+    return;
+  }
+
+  if (!Number.isInteger(amount) || amount < 1) {
+    setRecurringStatus("范围至少为 1。");
+    recurringRangeAmount.focus();
+    return;
+  }
+
+  const dates = getRecurringDates(weekdays, amount, unit);
+  let addedCount = 0;
+  let skippedCount = 0;
+
+  dates.forEach((date) => {
+    const entry = getOrCreateEntry(date);
+    const alreadyExists = entry.todos.some((todo) => todo.text === text);
+
+    if (alreadyExists) {
+      skippedCount += 1;
+      return;
+    }
+
+    entry.todos.push(createTodo(text));
+    saveEntryForDate(date, entry);
+    addedCount += 1;
+  });
+
+  if (addedCount > 0) {
+    recurringTodoInput.value = "";
+  }
+
+  setRecurringStatus(
+    skippedCount
+      ? `已添加 ${addedCount} 个，跳过 ${skippedCount} 个重复任务。`
+      : `已添加 ${addedCount} 个重复任务。`
+  );
+  renderEntry();
+  renderCalendar();
+}
+
+function getSelectedRecurringWeekdays() {
+  return Array.from(document.querySelectorAll('input[name="recurringWeekday"]:checked')).map((input) =>
+    Number(input.value)
+  );
+}
+
+function getRecurringDates(weekdays, amount, unit) {
+  const startDate = startOfDay(today);
+  const endDate =
+    unit === "months"
+      ? addDays(addMonths(startDate, amount), -1)
+      : addDays(startDate, amount - 1);
+  const weekdaySet = new Set(weekdays);
+  const dates = [];
+
+  for (let cursor = new Date(startDate); cursor <= endDate; cursor = addDays(cursor, 1)) {
+    if (weekdaySet.has(cursor.getDay())) {
+      dates.push(formatDate(cursor));
+    }
+  }
+
+  return dates;
+}
+
+function createTodo(text) {
+  return {
+    id: `todo-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    text,
+    done: false,
+  };
 }
 
 function loadEntries() {
@@ -342,6 +438,31 @@ function formatDate(date) {
   return `${year}-${month}-${day}`;
 }
 
+function startOfDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function addDays(date, days) {
+  const nextDate = new Date(date);
+  nextDate.setDate(nextDate.getDate() + days);
+  return nextDate;
+}
+
+function addMonths(date, months) {
+  const nextDate = new Date(date);
+  const originalDay = nextDate.getDate();
+
+  nextDate.setDate(1);
+  nextDate.setMonth(nextDate.getMonth() + months);
+  nextDate.setDate(Math.min(originalDay, getDaysInMonth(nextDate)));
+
+  return nextDate;
+}
+
+function getDaysInMonth(date) {
+  return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+}
+
 function formatDateTitle(dateString) {
   const [year, month, day] = dateString.split("-");
   const date = new Date(Number(year), Number(month) - 1, Number(day));
@@ -356,6 +477,10 @@ function showSavedSoon() {
     saveStatus.textContent = "已保存";
     renderCalendar();
   }, 250);
+}
+
+function setRecurringStatus(message) {
+  recurringStatus.textContent = message;
 }
 
 function isPlainObject(value) {
